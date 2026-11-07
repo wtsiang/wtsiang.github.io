@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
 import os
 
-# 指定要搜索的目录
-root_directory = r"D:\Wtsiang\wtsiang.github.io"
-prefix_to_remove = root_directory+"\\"
-# root_directory = "D:\WanTsiang\wtsiang_note\其他"
+# 自动取脚本所在目录作为要搜索、要生成的根目录（换盘/换机器都无需再改路径）
+root_directory = os.path.dirname(os.path.abspath(__file__))
+prefix_to_remove = root_directory + os.sep
 
-# 指定要生成目录的根目录
-path_mulu_md   = r"D:\Wtsiang\wtsiang.github.io\_sidebar.md"
+# 要生成的目录文件，同样基于脚本所在目录
+path_mulu_md = os.path.join(root_directory, "_sidebar.md")
 
 # 用python根据文件路径生成markdown 目录
 def generate_markdown_toc(root_dir, prefix_to_remove, toc_list=None, level=0):
@@ -31,10 +30,7 @@ def generate_markdown_toc(root_dir, prefix_to_remove, toc_list=None, level=0):
             generate_markdown_toc(path, prefix_to_remove, toc_list, level + 1)
         else:
             # 如果是文件，则添加到列表中
-            
-            print(prefix_to_remove)
             path = path.replace(prefix_to_remove,'')
-            print(f"path:{path}")
             toc_list.append(f"{indent}- [{filename}]({path})\n")
     
     return toc_list

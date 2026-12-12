@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="UTF-8">
+  <title>Wtsiang's Note</title>
+  <meta name="description" content="Wtsiang 的技术学习笔记：数字 IC 设计、SSD/NVMe、密码算法、脚本工具与实践记录。">
+  <meta name="keywords" content="数字IC,Verilog,DFT,SSD,NVMe,密码算法,学习笔记,Wtsiang">
+  <meta property="og:title" content="Wtsiang's Note">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Wtsiang 的技术学习笔记：数字 IC 设计、SSD/NVMe、密码算法、脚本工具与实践记录。">
+  <meta name="theme-color" content="#42b983">
+  <link rel="icon" href="/favicon.png" type="image/png">
+
+  <!-- 本地依赖：主题与代码高亮样式（版本见 vendor/versions.json） -->
+  <link rel="stylesheet" href="/vendor/vue.css">
+  <link rel="stylesheet" href="/vendor/prism.min.css">
+  <!-- KaTeX 公式样式与字体（与 docsify-katex 内置引擎 0.11.1 配套） -->
+  <link rel="stylesheet" href="/vendor/katex.min.css">
+
+  <!-- 百度统计：全站统一在此处引入一次，移除重复的 docsify-baidu-tj 插件 -->
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?722a59b15eb444381b13bc94dc301270";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">请稍等, 正在刷新...</div>
+  <script>
+    window.$docsify = {
+      name: "Wtsiang's Note",
+      repo: "",
+      loadNavbar: true,
+      loadSidebar: true,
+      subMaxLevel: 3,
+      maxLevel: 4,
+      auto2top: true,
+
+      // 字数统计
+      count: {
+        countable: true,
+        fontsize: '0.9em',
+        color: 'rgb(90,90,90)',
+        language: 'chinese'
+      },
+
+      // 搜索（只保留一处配置）
+      search: {
+        maxAge: 86400000,
+        paths: 'auto',
+        placeholder: '请输入搜索关键字',
+        noData: '没有搜到呦!',
+        depth: 5
+      },
+
+      // 页脚
+      footer: {
+        copy: '<span id="sitetime"></span><br/><span>Copyright &copy; 2023 - 至今 </span>',
+        auth: ' <a href="/" target="_blank">Wtsiang\'s Note</a> <span> 加油吧！</span>',
+        pre: '<hr/>',
+        style: 'text-align: left;'
+      }
+    };
+  </script>
+
+  <!-- docsify 核心引擎 -->
+  <script src="/vendor/docsify.min.js"></script>
+
+  <!-- 公式支持：插件已内置 katex 引擎，外部只需引入 marked 与其配套 -->
+  <script src="/vendor/marked.min.js"></script>
+  <script src="/vendor/docsify-katex.js"></script>
+
+  <!-- 功能插件 -->
+  <script src="/vendor/zoom-image.min.js"></script>
+  <script src="/vendor/countable.js"></script>
+  <script src="/vendor/search.min.js"></script>
+  <script src="/vendor/docsify-copy-code.min.js"></script>
+  <script src="/vendor/docsify-pagination.min.js"></script>
+  <!-- 页脚增强（本地保存，源 notebook.js.org） -->
+  <script src="/vendor/footer-enh.js"></script>
+
+  <!-- 语法高亮组件 -->
+  <script src="/vendor/prism-bash.min.js"></script>
+  <script src="/vendor/prism-python.min.js"></script>
+  <script src="/vendor/prism-verilog.min.js"></script>
+  <script src="/vendor/prism-tcl.min.js"></script>
+  <script src="/vendor/prism-c.min.js"></script>
+
+  <!-- 站点运行时间：用 Date.now() 计算，避免时区与月份偏差 -->
+  <script>
+    (function () {
+      // 起始时间：2023-07-04 18:00 (UTC+8)，对应 Date.UTC(2023,6,4,10,0,0)
+      var start = Date.UTC(2023, 6, 4, 10, 0, 0);
+      function siteTime() {
+        var el = document.getElementById("sitetime");
+        if (!el) { window.setTimeout(siteTime, 1000); return; }
+        var diff = Math.max(0, Date.now() - start);
+        var seconds = 1000, minutes = seconds * 60, hours = minutes * 60, days = hours * 24;
+        var years = Math.floor(diff / (days * 365));
+        var remain = diff - years * days * 365;
+        var d = Math.floor(remain / days);
+        remain -= d * days;
+        var h = Math.floor(remain / hours);
+        remain -= h * hours;
+        var m = Math.floor(remain / minutes);
+        remain -= m * minutes;
+        var s = Math.floor(remain / seconds);
+        el.innerHTML = " 本站已安全运行 " + years + " 年 " + d + " 天 " + h + " 小时 " + m + " 分 " + s + " 秒 ";
+        window.setTimeout(siteTime, 1000);
+      }
+      siteTime();
+    })();
+  </script>
+</body>
+</html>

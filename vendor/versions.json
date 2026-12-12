@@ -1,0 +1,11 @@
+{
+  "docsify": "4.13.1",
+  "prismjs": "1.30.0",
+  "katex": "0.11.1",
+  "marked": "4.3.0",
+  "docsify-katex": "1.4.5",
+  "docsify-copy-code": "3.0.2",
+  "docsify-pagination": "2.10.1",
+  "docsify-count": "1.1.0",
+  "docsify-footer-enh": "local (notebook.js.org)"
+}

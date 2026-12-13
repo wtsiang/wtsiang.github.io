@@ -117,5 +117,33 @@
       siteTime();
     })();
   </script>
+
+  <!-- 场景1：真实路径输错时显示极简风提示卡；docsify 站内 hash 导航不触发 -->
+  <div id="nf-overlay" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:rgba(255,255,255,.96);align-items:center;justify-content:center;">
+    <div style="max-width:440px;width:calc(100% - 48px);text-align:center;padding:40px 24px;">
+      <div style="font-size:88px;font-weight:600;line-height:1;color:#42b983;letter-spacing:2px;">404</div>
+      <svg width="132" height="16" viewBox="0 0 132 16" aria-hidden="true" style="margin:10px auto 0;display:block;">
+        <line x1="2" y1="8" x2="50" y2="8" stroke="#42b983" stroke-width="2"/>
+        <line x1="82" y1="8" x2="130" y2="8" stroke="#42b983" stroke-width="2"/>
+        <circle cx="66" cy="8" r="4" fill="#e74c3c"/>
+      </svg>
+      <p id="nf-title" style="font-size:18px;font-weight:500;color:#2c3e50;margin:22px 0 8px;">这条路径走丢了</p>
+      <p style="font-size:14px;color:#7f8c8d;margin:0 0 28px;line-height:1.7;">你输入的地址不存在，不如回到首页重新出发</p>
+      <a href="/" style="display:inline-block;padding:8px 22px;margin-right:10px;background:#42b983;color:#fff;border-radius:4px;text-decoration:none;font-size:14px;">返回首页</a>
+      <button id="nf-stay" type="button" style="padding:8px 22px;background:transparent;color:#42b983;border:1px solid #42b983;border-radius:4px;cursor:pointer;font-size:14px;">看看博客</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // 只在 404.html 文档、且无 hash（真实路径输错或直接访问 404.html）时显示；
+      // 一旦是 docsify 站内 hash 导航，说明在看具体笔记/404 提示页，不打扰。
+      if (location.hash) return;
+      var ov = document.getElementById("nf-overlay");
+      if (!ov) return;
+      ov.style.display = "flex";
+      var stay = document.getElementById("nf-stay");
+      if (stay) stay.addEventListener("click", function () { ov.style.display = "none"; });
+    })();
+  </script>
 </body>
 </html>

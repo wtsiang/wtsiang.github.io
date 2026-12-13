@@ -33,7 +33,7 @@ EXCLUDE_DIR = {
 EXCLUDE_FILE = {
     "vx.json", ".nojekyll", "index.html", "log.png", "favicon.png",
     "mulu.py", "update-deps.py", "README.md", "_coverpage.md",
-    "_navbar.md", "_sidebar.md", "404.html", "versions.json",
+    "_navbar.md", "_sidebar.md", "_404.md", "404.html", "versions.json",
     "更新记录.md",  # 已由 HEADER 固定入口列出，避免根目录扫描时重复
 }
 

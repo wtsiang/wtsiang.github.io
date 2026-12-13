@@ -34,6 +34,7 @@ FILES = {
     "docsify": [
         ("lib/docsify.min.js", "docsify.min.js"),
         ("themes/vue.css", "vue.css"),
+        ("themes/dark.css", "dark.css"),
         ("lib/plugins/search.min.js", "search.min.js"),
         ("lib/plugins/zoom-image.min.js", "zoom-image.min.js"),
     ],
@@ -109,8 +110,16 @@ def sync_files(pkg, tf):
         if m is None:
             print(f"    ! 包内缺少 {member_path}，跳过")
             continue
+        data = tf.extractfile(m).read()
+        # 官方主题 CSS 顶部的 Google Fonts @import 在国内不可达，
+        # 会拖慢首屏；本地化时去掉，字体用系统栈兜底。
+        if pkg == "docsify" and local_name in ("vue.css", "dark.css"):
+            import re
+            data = re.sub(
+                rb'@import\s+url\(["\']?https://fonts\.googleapis\.com[^;]*;',
+                b'', data, count=1)
         with open(os.path.join(VENDOR_DIR, local_name), "wb") as f:
-            f.write(tf.extractfile(m).read())
+            f.write(data)
         count += 1
     if pkg == "katex":
         fonts_dir = os.path.join(VENDOR_DIR, "fonts")

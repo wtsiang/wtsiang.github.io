@@ -13,11 +13,61 @@
   <meta name="theme-color" content="#42b983">
   <link rel="icon" href="/favicon.png" type="image/png">
 
-  <!-- 本地依赖：主题与代码高亮样式（版本见 vendor/versions.json） -->
-  <link rel="stylesheet" href="/vendor/vue.css">
+  <!-- 本地依赖：代码高亮样式（版本见 vendor/versions.json） -->
   <link rel="stylesheet" href="/vendor/prism.min.css">
   <!-- KaTeX 公式样式与字体（与 docsify-katex 内置引擎 0.11.1 配套） -->
   <link rel="stylesheet" href="/vendor/katex.min.css">
+  <!-- 主题样式：默认 vue 浅色，可由切换脚本改为官方 dark 深色。
+       放在 prism 之后，确保 dark.css 自带的暗色 token 高亮优先生效。
+       路径用绝对路径，门户会把 /vendor/ 替换为 /blog/vendor/。 -->
+  <link id="theme-css" rel="stylesheet" href="/vendor/vue.css">
+  <script>
+    // 同步应用上次的主题，避免刷新闪烁。前缀从 link 自身 href 推导，
+    // 同时兼容 GitHub Pages 根路径与门户 /blog/ 子路径。
+    (function () {
+      var link = document.getElementById('theme-css');
+      if (!link) return;
+      var prefix = link.getAttribute('href').replace(/vue\.css.*$/, '');
+      var t = 'light';
+      try { t = localStorage.getItem('wtsiang-theme') || 'light'; } catch (e) {}
+      if (t !== 'dark') t = 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      link.href = prefix + (t === 'dark' ? 'dark.css' : 'vue.css');
+    })();
+  </script>
+  <style>
+    /* 主题切换按钮：跟随当前主题配色 */
+    #theme-toggle {
+      position: fixed; right: 18px; bottom: 18px; z-index: 10000;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid #dcdde1; background: #fff; color: #42b983;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+      transition: transform .18s, background .18s;
+    }
+    #theme-toggle:hover { transform: translateY(-2px); }
+    html[data-theme="dark"] #theme-toggle {
+      background: #2d2d2d; border-color: #555; color: #ea6f5a;
+    }
+    html[data-theme="dark"] .katex { color: #e0e0e0; }
+
+    /* 404 提示卡配色，深色主题下整体切换 */
+    #nf-overlay { background: rgba(255, 255, 255, .96); }
+    .nf-code { color: #42b983; }
+    .nf-line { stroke: #42b983; }
+    .nf-dot { fill: #e74c3c; }
+    .nf-title { color: #2c3e50; }
+    .nf-desc { color: #7f8c8d; }
+    .nf-primary { background: #42b983; color: #fff; }
+    .nf-ghost { background: transparent; color: #42b983; border-color: #42b983; }
+    html[data-theme="dark"] #nf-overlay { background: rgba(30, 30, 30, .97); }
+    html[data-theme="dark"] .nf-code { color: #ea6f5a; }
+    html[data-theme="dark"] .nf-line { stroke: #ea6f5a; }
+    html[data-theme="dark"] .nf-title { color: #e8e8e8; }
+    html[data-theme="dark"] .nf-desc { color: #aaa; }
+    html[data-theme="dark"] .nf-primary { background: #ea6f5a; color: #fff; }
+    html[data-theme="dark"] .nf-ghost { color: #ea6f5a; border-color: #ea6f5a; }
+  </style>
 
   <!-- 百度统计：全站统一在此处引入一次，移除重复的 docsify-baidu-tj 插件 -->
   <script>
@@ -119,18 +169,18 @@
   </script>
 
   <!-- 场景1：真实路径输错时显示极简风提示卡；docsify 站内 hash 导航不触发 -->
-  <div id="nf-overlay" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;background:rgba(255,255,255,.96);align-items:center;justify-content:center;">
+  <div id="nf-overlay" style="display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:9999;align-items:center;justify-content:center;">
     <div style="max-width:440px;width:calc(100% - 48px);text-align:center;padding:40px 24px;">
-      <div style="font-size:88px;font-weight:600;line-height:1;color:#42b983;letter-spacing:2px;">404</div>
+      <div class="nf-code" style="font-size:88px;font-weight:600;line-height:1;letter-spacing:2px;">404</div>
       <svg width="132" height="16" viewBox="0 0 132 16" aria-hidden="true" style="margin:10px auto 0;display:block;">
-        <line x1="2" y1="8" x2="50" y2="8" stroke="#42b983" stroke-width="2"/>
-        <line x1="82" y1="8" x2="130" y2="8" stroke="#42b983" stroke-width="2"/>
-        <circle cx="66" cy="8" r="4" fill="#e74c3c"/>
+        <line class="nf-line" x1="2" y1="8" x2="50" y2="8" stroke-width="2"/>
+        <line class="nf-line" x1="82" y1="8" x2="130" y2="8" stroke-width="2"/>
+        <circle class="nf-dot" cx="66" cy="8" r="4"/>
       </svg>
-      <p id="nf-title" style="font-size:18px;font-weight:500;color:#2c3e50;margin:22px 0 8px;">这条路径走丢了</p>
-      <p style="font-size:14px;color:#7f8c8d;margin:0 0 28px;line-height:1.7;">你输入的地址不存在，不如回到首页重新出发</p>
-      <a href="/" style="display:inline-block;padding:8px 22px;margin-right:10px;background:#42b983;color:#fff;border-radius:4px;text-decoration:none;font-size:14px;">返回首页</a>
-      <button id="nf-stay" type="button" style="padding:8px 22px;background:transparent;color:#42b983;border:1px solid #42b983;border-radius:4px;cursor:pointer;font-size:14px;">看看博客</button>
+      <p id="nf-title" class="nf-title" style="font-size:18px;font-weight:500;margin:22px 0 8px;">这条路径走丢了</p>
+      <p class="nf-desc" style="font-size:14px;margin:0 0 28px;line-height:1.7;">你输入的地址不存在，不如回到首页重新出发</p>
+      <a class="nf-primary" href="/" style="display:inline-block;padding:8px 22px;margin-right:10px;border-radius:4px;text-decoration:none;font-size:14px;">返回首页</a>
+      <button id="nf-stay" class="nf-ghost" type="button" style="padding:8px 22px;background:transparent;border-radius:4px;cursor:pointer;font-size:14px;">看看博客</button>
     </div>
   </div>
   <script>
@@ -143,6 +193,37 @@
       ov.style.display = "flex";
       var stay = document.getElementById("nf-stay");
       if (stay) stay.addEventListener("click", function () { ov.style.display = "none"; });
+    })();
+  </script>
+
+  <!-- 深浅主题切换按钮 -->
+  <button id="theme-toggle" type="button" title="切换深色/浅色主题" aria-label="切换主题">夜</button>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var link = document.getElementById('theme-css');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (!btn || !link) return;
+
+      function current() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+      function syncLabel() {
+        var dark = current() === 'dark';
+        btn.textContent = dark ? '昼' : '夜';
+        btn.setAttribute('title', dark ? '切换到浅色主题' : '切换到深色主题');
+        if (meta) meta.setAttribute('content', dark ? '#242424' : '#42b983');
+      }
+      syncLabel();
+
+      btn.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        var prefix = link.getAttribute('href').replace(/(vue|dark)\.css.*$/, '');
+        document.documentElement.setAttribute('data-theme', next);
+        link.href = prefix + (next === 'dark' ? 'dark.css' : 'vue.css');
+        try { localStorage.setItem('wtsiang-theme', next); } catch (e) {}
+        syncLabel();
+      });
     })();
   </script>
 </body>

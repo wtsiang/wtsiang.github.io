@@ -13,11 +13,44 @@
   <meta name="theme-color" content="#42b983">
   <link rel="icon" href="favicon.png" type="image/png">
 
-  <!-- 本地依赖：主题与代码高亮样式（版本见 vendor/versions.json） -->
-  <link rel="stylesheet" href="vendor/vue.css">
+  <!-- 本地依赖：代码高亮样式（版本见 vendor/versions.json） -->
   <link rel="stylesheet" href="vendor/prism.min.css">
   <!-- KaTeX 公式样式与字体（与 docsify-katex 内置引擎 0.11.1 配套） -->
   <link rel="stylesheet" href="vendor/katex.min.css">
+  <!-- 主题样式：默认 vue 浅色，可由切换脚本改为官方 dark 深色。
+       放在 prism 之后，确保 dark.css 自带的暗色 token 高亮优先生效。 -->
+  <link id="theme-css" rel="stylesheet" href="vendor/vue.css">
+  <script>
+    // 同步应用上次的主题，避免刷新时先白后黑闪烁。
+    // 前缀从 link 自身的 href 推导，兼容站点根路径与门户 /blog/ 子路径。
+    (function () {
+      var link = document.getElementById('theme-css');
+      if (!link) return;
+      var prefix = link.getAttribute('href').replace(/vue\.css.*$/, '');
+      var t = 'light';
+      try { t = localStorage.getItem('wtsiang-theme') || 'light'; } catch (e) {}
+      if (t !== 'dark') t = 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      link.href = prefix + (t === 'dark' ? 'dark.css' : 'vue.css');
+    })();
+  </script>
+  <style>
+    /* 主题切换按钮：跟随当前主题配色 */
+    #theme-toggle {
+      position: fixed; right: 18px; bottom: 18px; z-index: 9998;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid #dcdde1; background: #fff; color: #42b983;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+      transition: transform .18s, background .18s;
+    }
+    #theme-toggle:hover { transform: translateY(-2px); }
+    html[data-theme="dark"] #theme-toggle {
+      background: #2d2d2d; border-color: #555; color: #ea6f5a;
+    }
+    /* 深色主题下公式文字跟随正文色，避免黑字看不清 */
+    html[data-theme="dark"] .katex { color: #e0e0e0; }
+  </style>
 
   <!-- 百度统计：全站统一在此处引入一次，移除重复的 docsify-baidu-tj 插件 -->
   <script>
@@ -115,6 +148,38 @@
         window.setTimeout(siteTime, 1000);
       }
       siteTime();
+    })();
+  </script>
+
+  <!-- 深浅主题切换按钮 -->
+  <button id="theme-toggle" type="button" title="切换深色/浅色主题" aria-label="切换主题">夜</button>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      var link = document.getElementById('theme-css');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (!btn || !link) return;
+
+      function current() {
+        return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      }
+      function syncLabel() {
+        var dark = current() === 'dark';
+        btn.textContent = dark ? '昼' : '夜';
+        btn.setAttribute('title', dark ? '切换到浅色主题' : '切换到深色主题');
+        if (meta) meta.setAttribute('content', dark ? '#242424' : '#42b983');
+      }
+      syncLabel();
+
+      btn.addEventListener('click', function () {
+        var next = current() === 'dark' ? 'light' : 'dark';
+        // 前缀始终从 link 自身推导，避免把 /blog/ 子路径切换成根路径
+        var prefix = link.getAttribute('href').replace(/(vue|dark)\.css.*$/, '');
+        document.documentElement.setAttribute('data-theme', next);
+        link.href = prefix + (next === 'dark' ? 'dark.css' : 'vue.css');
+        try { localStorage.setItem('wtsiang-theme', next); } catch (e) {}
+        syncLabel();
+      });
     })();
   </script>
 </body>
